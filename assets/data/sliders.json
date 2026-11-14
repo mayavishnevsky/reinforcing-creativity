@@ -116,6 +116,29 @@
         "assets/sliders/hat/16.webp",
         "assets/sliders/hat/17.webp"
       ]
+    },
+    {
+      "id": "caterpillar",
+      "label": "Caterpillar",
+      "frames": [
+        "assets/sliders/caterpillar/01.webp",
+        "assets/sliders/caterpillar/02.webp",
+        "assets/sliders/caterpillar/03.webp",
+        "assets/sliders/caterpillar/04.webp",
+        "assets/sliders/caterpillar/05.webp",
+        "assets/sliders/caterpillar/06.webp",
+        "assets/sliders/caterpillar/07.webp",
+        "assets/sliders/caterpillar/08.webp",
+        "assets/sliders/caterpillar/09.webp",
+        "assets/sliders/caterpillar/10.webp",
+        "assets/sliders/caterpillar/11.webp",
+        "assets/sliders/caterpillar/12.webp",
+        "assets/sliders/caterpillar/13.webp",
+        "assets/sliders/caterpillar/14.webp",
+        "assets/sliders/caterpillar/15.webp",
+        "assets/sliders/caterpillar/16.webp",
+        "assets/sliders/caterpillar/17.webp"
+      ]
     }
   ]
 }

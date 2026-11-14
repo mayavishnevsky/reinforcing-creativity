@@ -48,10 +48,9 @@
   function initializeCard(card, track, steps) {
     const input = card.querySelector(".creativity-slider");
     const image = card.querySelector(".slider-image");
-    const count = card.querySelector(".slider-count");
     const status = card.querySelector(".slider-status");
 
-    if (!input || !image || !count || !status || track.frames.length !== steps) {
+    if (!input || !image || !status || track.frames.length !== steps) {
       return;
     }
 
@@ -63,7 +62,6 @@
       const index = Math.max(0, Math.min(steps - 1, Number(input.value)));
       image.src = track.frames[index];
       image.alt = `${track.label}, creativity step ${index + 1} of ${steps}.`;
-      count.value = `${index + 1} / ${steps}`;
       input.setAttribute("aria-valuetext", valueText(index, steps));
       setProgress(input, index, steps);
     });

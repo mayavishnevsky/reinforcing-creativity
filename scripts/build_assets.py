@@ -42,6 +42,7 @@ TRACKS = (
     ("cup", "Cup", "05_cup", 3),
     ("bag", "Bag", "02_bag", 0),
     ("hat", "Hat", "08_hat", 6),
+    ("caterpillar", "Caterpillar", "29_caterpillar", 8767197917133890625),
 )
 
 
@@ -83,32 +84,36 @@ def build_figures(paper_assets: Path, output_root: Path) -> None:
         render_pdf(source, figure_root / figure["webp"])
 
 
-def build_sliders(selection_manifest: Path, output_root: Path) -> None:
-    source_root = selection_manifest.parent
-    manifest = json.loads(selection_manifest.read_text(encoding="utf-8"))
-    if manifest.get("counts", {}).get("frames_per_trajectory") != 17:
-        raise ValueError("source selection must contain exactly 17 frames per trajectory")
-
-    records_by_track: dict[tuple[str, int], list[dict[str, object]]] = {}
-    for record in manifest["records"]:
-        key = (str(record["category_dir"]), int(record["seed"]))
-        records_by_track.setdefault(key, []).append(record)
+def build_sliders(selection_manifests: list[Path], output_root: Path) -> None:
+    records_by_track: dict[
+        tuple[str, int], list[tuple[dict[str, object], Path]]
+    ] = {}
+    for selection_manifest in selection_manifests:
+        source_root = selection_manifest.parent
+        manifest = json.loads(selection_manifest.read_text(encoding="utf-8"))
+        if manifest.get("counts", {}).get("frames_per_trajectory") != 17:
+            raise ValueError(
+                f"source selection must contain exactly 17 frames per trajectory: {selection_manifest}"
+            )
+        for record in manifest["records"]:
+            key = (str(record["category_dir"]), int(record["seed"]))
+            records_by_track.setdefault(key, []).append((record, source_root))
 
     public_tracks = []
     for track_id, label, category_dir, source_seed in TRACKS:
-        records = records_by_track.get((category_dir, source_seed), [])
-        records.sort(key=lambda record: int(record["slider_index_zero_based"]))
-        if len(records) != 17:
-            raise ValueError(f"expected 17 frames for {track_id}, found {len(records)}")
+        source_records = records_by_track.get((category_dir, source_seed), [])
+        source_records.sort(key=lambda item: int(item[0]["slider_index_zero_based"]))
+        if len(source_records) != 17:
+            raise ValueError(f"expected 17 frames for {track_id}, found {len(source_records)}")
         expected_indices = list(range(17))
-        indices = [int(record["slider_index_zero_based"]) for record in records]
+        indices = [int(record["slider_index_zero_based"]) for record, _ in source_records]
         if indices != expected_indices:
             raise ValueError(f"non-contiguous slider indices for {track_id}: {indices}")
 
         destination_dir = output_root / "assets/sliders" / track_id
         destination_dir.mkdir(parents=True, exist_ok=True)
         frame_paths = []
-        for index, record in enumerate(records, start=1):
+        for index, (record, source_root) in enumerate(source_records, start=1):
             source = source_root / str(record["image"])
             if not source.is_file():
                 raise FileNotFoundError(f"missing selected frame: {source}")
@@ -148,7 +153,13 @@ def build_sliders(selection_manifest: Path, output_root: Path) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--paper-assets", required=True, type=Path)
-    parser.add_argument("--slider-manifest", required=True, type=Path)
+    parser.add_argument(
+        "--slider-manifest",
+        required=True,
+        action="append",
+        type=Path,
+        help="17-frame selection manifest; repeat for tracks stored in another selection",
+    )
     parser.add_argument(
         "--output-root",
         type=Path,
@@ -161,7 +172,7 @@ def main() -> None:
     args = parse_args()
     output_root = args.output_root.resolve()
     build_figures(args.paper_assets.resolve(), output_root)
-    build_sliders(args.slider_manifest.resolve(), output_root)
+    build_sliders([path.resolve() for path in args.slider_manifest], output_root)
     print(f"Built paper and slider assets under {output_root / 'assets'}")
 
 

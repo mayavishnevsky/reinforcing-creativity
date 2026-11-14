@@ -19,10 +19,11 @@ The page keeps optimized media in the repository. To regenerate it from the veri
 ```bash
 python scripts/build_assets.py \
   --paper-assets "$PAPER_ASSETS" \
-  --slider-manifest "$SLIDER_MANIFEST"
+  --slider-manifest "$ORIGINAL_SLIDER_MANIFEST" \
+  --slider-manifest "$CATERPILLAR_SLIDER_MANIFEST"
 ```
 
-`PAPER_ASSETS` must contain the four supplied figure PDFs. `SLIDER_MANIFEST` must point to the verified five-track, 17-frame selection.
+`PAPER_ASSETS` must contain the four supplied figure PDFs. The two slider manifests contain the verified original five tracks and Caterpillar 38; every track has 17 frames.
 
 ## Validate
 
