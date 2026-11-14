@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "steps": 17,
+  "tracks": [
+    {
+      "id": "hairstyle",
+      "label": "Hairstyle",
+      "frames": [
+        "assets/sliders/hairstyle/01.webp",
+        "assets/sliders/hairstyle/02.webp",
+        "assets/sliders/hairstyle/03.webp",
+        "assets/sliders/hairstyle/04.webp",
+        "assets/sliders/hairstyle/05.webp",
+        "assets/sliders/hairstyle/06.webp",
+        "assets/sliders/hairstyle/07.webp",
+        "assets/sliders/hairstyle/08.webp",
+        "assets/sliders/hairstyle/09.webp",
+        "assets/sliders/hairstyle/10.webp",
+        "assets/sliders/hairstyle/11.webp",
+        "assets/sliders/hairstyle/12.webp",
+        "assets/sliders/hairstyle/13.webp",
+        "assets/sliders/hairstyle/14.webp",
+        "assets/sliders/hairstyle/15.webp",
+        "assets/sliders/hairstyle/16.webp",
+        "assets/sliders/hairstyle/17.webp"
+      ]
+    },
+    {
+      "id": "musical-instrument",
+      "label": "Musical Instrument",
+      "frames": [
+        "assets/sliders/musical-instrument/01.webp",
+        "assets/sliders/musical-instrument/02.webp",
+        "assets/sliders/musical-instrument/03.webp",
+        "assets/sliders/musical-instrument/04.webp",
+        "assets/sliders/musical-instrument/05.webp",
+        "assets/sliders/musical-instrument/06.webp",
+        "assets/sliders/musical-instrument/07.webp",
+        "assets/sliders/musical-instrument/08.webp",
+        "assets/sliders/musical-instrument/09.webp",
+        "assets/sliders/musical-instrument/10.webp",
+        "assets/sliders/musical-instrument/11.webp",
+        "assets/sliders/musical-instrument/12.webp",
+        "assets/sliders/musical-instrument/13.webp",
+        "assets/sliders/musical-instrument/14.webp",
+        "assets/sliders/musical-instrument/15.webp",
+        "assets/sliders/musical-instrument/16.webp",
+        "assets/sliders/musical-instrument/17.webp"
+      ]
+    },
+    {
+      "id": "cup",
+      "label": "Cup",
+      "frames": [
+        "assets/sliders/cup/01.webp",
+        "assets/sliders/cup/02.webp",
+        "assets/sliders/cup/03.webp",
+        "assets/sliders/cup/04.webp",
+        "assets/sliders/cup/05.webp",
+        "assets/sliders/cup/06.webp",
+        "assets/sliders/cup/07.webp",
+        "assets/sliders/cup/08.webp",
+        "assets/sliders/cup/09.webp",
+        "assets/sliders/cup/10.webp",
+        "assets/sliders/cup/11.webp",
+        "assets/sliders/cup/12.webp",
+        "assets/sliders/cup/13.webp",
+        "assets/sliders/cup/14.webp",
+        "assets/sliders/cup/15.webp",
+        "assets/sliders/cup/16.webp",
+        "assets/sliders/cup/17.webp"
+      ]
+    },
+    {
+      "id": "bag",
+      "label": "Bag",
+      "frames": [
+        "assets/sliders/bag/01.webp",
+        "assets/sliders/bag/02.webp",
+        "assets/sliders/bag/03.webp",
+        "assets/sliders/bag/04.webp",
+        "assets/sliders/bag/05.webp",
+        "assets/sliders/bag/06.webp",
+        "assets/sliders/bag/07.webp",
+        "assets/sliders/bag/08.webp",
+        "assets/sliders/bag/09.webp",
+        "assets/sliders/bag/10.webp",
+        "assets/sliders/bag/11.webp",
+        "assets/sliders/bag/12.webp",
+        "assets/sliders/bag/13.webp",
+        "assets/sliders/bag/14.webp",
+        "assets/sliders/bag/15.webp",
+        "assets/sliders/bag/16.webp",
+        "assets/sliders/bag/17.webp"
+      ]
+    },
+    {
+      "id": "hat",
+      "label": "Hat",
+      "frames": [
+        "assets/sliders/hat/01.webp",
+        "assets/sliders/hat/02.webp",
+        "assets/sliders/hat/03.webp",
+        "assets/sliders/hat/04.webp",
+        "assets/sliders/hat/05.webp",
+        "assets/sliders/hat/06.webp",
+        "assets/sliders/hat/07.webp",
+        "assets/sliders/hat/08.webp",
+        "assets/sliders/hat/09.webp",
+        "assets/sliders/hat/10.webp",
+        "assets/sliders/hat/11.webp",
+        "assets/sliders/hat/12.webp",
+        "assets/sliders/hat/13.webp",
+        "assets/sliders/hat/14.webp",
+        "assets/sliders/hat/15.webp",
+        "assets/sliders/hat/16.webp",
+        "assets/sliders/hat/17.webp"
+      ]
+    }
+  ]
+}
