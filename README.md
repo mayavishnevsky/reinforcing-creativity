@@ -38,7 +38,7 @@ Before publishing:
 
 1. Replace the five author placeholders.
 2. Replace the coming-soon project buttons with verified destinations.
-3. Add a CVPR-labeled paper PDF if desired.
+3. Add the paper PDF if desired.
 4. Change the repository visibility to public.
 5. In **Settings → Pages**, deploy from `main` and `/(root)`.
 

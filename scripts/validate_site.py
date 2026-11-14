@@ -55,7 +55,6 @@ def validate_public_copy() -> None:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     required = (
         "Self-Reinforcing Creativity in",
-        "Under review at CVPR 2027",
         "Author One",
         "Author Five",
         "arXiv",
