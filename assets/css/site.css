@@ -356,6 +356,109 @@ h3 {
   font-size: 1.08rem;
 }
 
+.gallery-section__heading {
+  margin-bottom: 42px;
+}
+
+.concept-galleries {
+  display: grid;
+  gap: 48px;
+}
+
+.concept-gallery {
+  min-width: 0;
+}
+
+.concept-gallery__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 15px;
+}
+
+.concept-gallery__header h3 {
+  margin: 0 0 3px;
+  font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  font-size: 1.32rem;
+  font-weight: 770;
+}
+
+.concept-gallery__header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.concept-gallery__controls {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.gallery-button {
+  display: inline-grid;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  place-items: center;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 5px 16px rgb(27 48 51 / 6%);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.08rem;
+  line-height: 1;
+}
+
+.gallery-button:hover:not(:disabled) {
+  color: var(--white);
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.gallery-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.concept-gallery__viewport {
+  overflow-x: auto;
+  padding-bottom: 10px;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scrollbar-color: #80979a #dbe4e2;
+  scrollbar-width: thin;
+}
+
+.concept-gallery__track {
+  display: flex;
+  gap: 12px;
+  min-width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.concept-gallery__track li {
+  flex: 0 0 calc((100% - 36px) / 4);
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 1px solid #dce3e0;
+  border-radius: 16px;
+  background: var(--blue-soft);
+  scroll-snap-align: start;
+}
+
+.concept-gallery__track img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .slider-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -626,6 +729,10 @@ h3 {
 }
 
 @media (max-width: 980px) {
+  .concept-gallery__track li {
+    flex-basis: calc((100% - 24px) / 3);
+  }
+
   .slider-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -699,6 +806,18 @@ h3 {
     grid-template-columns: 1fr;
     gap: 8px;
     padding: 21px;
+  }
+
+  .concept-galleries {
+    gap: 38px;
+  }
+
+  .concept-gallery__header {
+    gap: 14px;
+  }
+
+  .concept-gallery__track li {
+    flex-basis: min(74vw, 280px);
   }
 
   .slider-grid {

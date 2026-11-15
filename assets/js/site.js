@@ -1,6 +1,43 @@
 (function () {
   "use strict";
 
+  const application = document.querySelector("#application");
+  const applicationAnchor = document.querySelector("#application-anchor");
+  if (application && applicationAnchor) {
+    applicationAnchor.replaceWith(application);
+  }
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const galleries = Array.from(document.querySelectorAll("[data-gallery]"));
+
+  galleries.forEach((gallery) => {
+    const viewport = gallery.querySelector(".concept-gallery__viewport");
+    const previous = gallery.querySelector("[data-gallery-previous]");
+    const next = gallery.querySelector("[data-gallery-next]");
+    if (!viewport || !previous || !next) {
+      return;
+    }
+
+    function updateControls() {
+      const maximum = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      previous.disabled = viewport.scrollLeft <= 2;
+      next.disabled = viewport.scrollLeft >= maximum - 2;
+    }
+
+    function move(direction) {
+      viewport.scrollBy({
+        left: direction * viewport.clientWidth * 0.86,
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+      });
+    }
+
+    previous.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    viewport.addEventListener("scroll", updateControls, { passive: true });
+    window.addEventListener("resize", updateControls, { passive: true });
+    updateControls();
+  });
+
   const DATA_PATH = "assets/data/sliders.json";
   const cards = Array.from(document.querySelectorAll(".slider-card[data-track]"));
 

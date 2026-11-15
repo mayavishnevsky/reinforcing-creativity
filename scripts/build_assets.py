@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -44,6 +45,14 @@ TRACKS = (
     ("hat", "Hat", "08_hat", 6),
     ("caterpillar", "Caterpillar", "29_caterpillar", 8767197917133890625),
 )
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def render_pdf(source: Path, destination: Path) -> None:
@@ -150,6 +159,67 @@ def build_sliders(selection_manifests: list[Path], output_root: Path) -> None:
     )
 
 
+def build_gallery(selection_manifest: Path, output_root: Path) -> None:
+    manifest = json.loads(selection_manifest.read_text(encoding="utf-8"))
+    if manifest.get("version") != 1:
+        raise ValueError(f"unexpected gallery manifest version: {selection_manifest}")
+
+    public_categories = []
+    seen_ids: set[str] = set()
+    for category in manifest.get("categories", []):
+        category_id = str(category["id"])
+        label = str(category["label"])
+        records = category.get("records", [])
+        if category_id in seen_ids:
+            raise ValueError(f"duplicate gallery category: {category_id}")
+        seen_ids.add(category_id)
+        if len(records) != int(category["count"]):
+            raise ValueError(f"gallery count mismatch for {category_id}")
+
+        destination_dir = output_root / "assets/gallery" / category_id
+        destination_dir.mkdir(parents=True, exist_ok=True)
+        image_paths = []
+        for position, record in enumerate(records, start=1):
+            if int(record["gallery_position_one_based"]) != position:
+                raise ValueError(f"non-contiguous gallery order for {category_id}")
+            source = Path(str(record["image"]))
+            if not source.is_file():
+                raise FileNotFoundError(f"missing gallery source: {source}")
+            if sha256(source) != str(record["image_sha256"]):
+                raise ValueError(f"gallery source changed: {source}")
+
+            destination = destination_dir / f"{position:02d}.webp"
+            with Image.open(source) as image:
+                if image.size != (512, 512):
+                    raise ValueError(f"unexpected gallery dimensions: {source} {image.size}")
+                image.convert("RGB").save(
+                    destination,
+                    format="WEBP",
+                    quality=82,
+                    method=6,
+                )
+            image_paths.append(str(destination.relative_to(output_root)))
+
+        public_categories.append(
+            {
+                "id": category_id,
+                "label": label,
+                "images": image_paths,
+            }
+        )
+
+    public_manifest = {
+        "version": 1,
+        "categories": public_categories,
+    }
+    data_path = output_root / "assets/data/gallery.json"
+    data_path.parent.mkdir(parents=True, exist_ok=True)
+    data_path.write_text(
+        json.dumps(public_manifest, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--paper-assets", required=True, type=Path)
@@ -159,6 +229,12 @@ def parse_args() -> argparse.Namespace:
         action="append",
         type=Path,
         help="17-frame selection manifest; repeat for tracks stored in another selection",
+    )
+    parser.add_argument(
+        "--gallery-manifest",
+        required=True,
+        type=Path,
+        help="diversity-ordered manifest for the concept galleries",
     )
     parser.add_argument(
         "--output-root",
@@ -173,7 +249,8 @@ def main() -> None:
     output_root = args.output_root.resolve()
     build_figures(args.paper_assets.resolve(), output_root)
     build_sliders([path.resolve() for path in args.slider_manifest], output_root)
-    print(f"Built paper and slider assets under {output_root / 'assets'}")
+    build_gallery(args.gallery_manifest.resolve(), output_root)
+    print(f"Built paper, gallery, and slider assets under {output_root / 'assets'}")
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ PUBLIC_TEXT_FILES = (
     ROOT / "index.html",
     ROOT / "assets/css/site.css",
     ROOT / "assets/js/site.js",
+    ROOT / "assets/data/gallery.json",
     ROOT / "assets/data/sliders.json",
 )
 FORBIDDEN_PUBLIC_TERMS = re.compile(r"\b(?:lora|adapter|strength|seed)\b", re.IGNORECASE)
@@ -27,6 +28,13 @@ EXPECTED_TRACKS = {
     "bag": "Bag",
     "hat": "Hat",
     "caterpillar": "Caterpillar",
+}
+EXPECTED_GALLERY = {
+    "sea-creature": ("Sea creature", 15),
+    "lamp": ("Lamp", 11),
+    "hat": ("Hat", 12),
+    "musical-instrument": ("Musical instrument", 14),
+    "hairstyle": ("Hairstyle", 14),
 }
 
 
@@ -64,7 +72,12 @@ def validate_public_copy() -> None:
         "More creative",
         "reinforcement learning problem",
         "additional inference-time cost",
+        'href="#gallery">Gallery</a>',
+        "Creative concepts",
+        "Selected generations across five visual concepts.",
         "Drag each slider to explore progressively surprising interpretations.",
+        'href="#application">Application</a>',
+        "Explore creativity as a continuous control",
         'href="#mnist">Core idea</a>',
         "The model supplies its own novelty signal",
         "Exploring sparse regions",
@@ -91,8 +104,15 @@ def validate_public_copy() -> None:
     for value in removed_copy:
         if value in html:
             raise ValueError(f"removed page copy is still present: {value}")
-    if html.index('id="abstract"') > html.index('id="explore"'):
-        raise ValueError("abstract must appear immediately before the interactive section")
+    if html.index('id="abstract"') > html.index('id="gallery"'):
+        raise ValueError("abstract must appear before the opening gallery")
+    if html.index('id="gallery"') > html.index('id="mnist"'):
+        raise ValueError("the concept gallery must appear before the paper figures")
+    if html.index('id="application-anchor"') < html.index('id="novelty-reward"'):
+        raise ValueError("the application anchor must follow the paper narrative")
+    javascript = (ROOT / "assets/js/site.js").read_text(encoding="utf-8")
+    if "applicationAnchor.replaceWith(application)" not in javascript:
+        raise ValueError("the slider application is not moved to the bottom anchor")
     if html.index("assets/figures/mnist-distribution.webp") > html.index("assets/figures/method.webp"):
         raise ValueError("the first MNIST figure must appear before the method figure")
 
@@ -145,6 +165,45 @@ def validate_figures() -> None:
         raise ValueError(f"expected four preserved figure PDFs, found {len(source_pdfs)}")
 
 
+def validate_gallery() -> None:
+    manifest = json.loads((ROOT / "assets/data/gallery.json").read_text(encoding="utf-8"))
+    if manifest.get("version") != 1:
+        raise ValueError(f"unexpected gallery manifest header: {manifest}")
+    categories = manifest.get("categories", [])
+    observed = {
+        category["id"]: (category["label"], len(category.get("images", [])))
+        for category in categories
+    }
+    if observed != EXPECTED_GALLERY:
+        raise ValueError(f"gallery categories differ from the curated set: {observed}")
+
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    seen_paths: set[str] = set()
+    for category in categories:
+        images = category["images"]
+        for index, relative_path in enumerate(images, start=1):
+            if not relative_path.endswith(f"/{index:02d}.webp"):
+                raise ValueError(f"gallery image is out of order: {relative_path}")
+            if relative_path in seen_paths:
+                raise ValueError(f"duplicate gallery image path: {relative_path}")
+            seen_paths.add(relative_path)
+            if html.count(f'src="{relative_path}"') != 1:
+                raise ValueError(f"gallery image must appear exactly once in HTML: {relative_path}")
+            path = ROOT / relative_path
+            with Image.open(path) as image:
+                if image.format != "WEBP" or image.size != (512, 512):
+                    raise ValueError(
+                        f"unexpected gallery media: {path} format={image.format} size={image.size}"
+                    )
+
+    on_disk = set(
+        str(path.relative_to(ROOT))
+        for path in (ROOT / "assets/gallery").rglob("*.webp")
+    )
+    if on_disk != seen_paths:
+        raise ValueError("gallery files on disk differ from the public manifest")
+
+
 def validate_sliders() -> None:
     manifest = json.loads((ROOT / "assets/data/sliders.json").read_text(encoding="utf-8"))
     if manifest.get("version") != 1 or manifest.get("steps") != 17:
@@ -192,11 +251,12 @@ def main() -> None:
     validate_indexing_protection()
     validate_references()
     validate_figures()
+    validate_gallery()
     validate_sliders()
     validate_size_budget()
     print(
         "Validated: copy, noindex protection, references, figures, "
-        "6×17 slider frames, and size budget"
+        "5 concept galleries, 6×17 slider frames, and size budget"
     )
 
 

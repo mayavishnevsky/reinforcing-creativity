@@ -20,10 +20,11 @@ The page keeps optimized media in the repository. To regenerate it from the veri
 python scripts/build_assets.py \
   --paper-assets "$PAPER_ASSETS" \
   --slider-manifest "$ORIGINAL_SLIDER_MANIFEST" \
-  --slider-manifest "$CATERPILLAR_SLIDER_MANIFEST"
+  --slider-manifest "$CATERPILLAR_SLIDER_MANIFEST" \
+  --gallery-manifest "$GALLERY_MANIFEST"
 ```
 
-`PAPER_ASSETS` must contain the four supplied figure PDFs. The two slider manifests contain the verified original five tracks and Caterpillar 38; every track has 17 frames.
+`PAPER_ASSETS` must contain the four supplied figure PDFs. The two slider manifests contain the verified original five tracks and Caterpillar 38; every track has 17 frames. `GALLERY_MANIFEST` contains the five curated concepts in their diversity-aware presentation order.
 
 ## Validate
 

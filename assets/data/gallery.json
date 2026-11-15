@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "sea-creature",
+      "label": "Sea creature",
+      "images": [
+        "assets/gallery/sea-creature/01.webp",
+        "assets/gallery/sea-creature/02.webp",
+        "assets/gallery/sea-creature/03.webp",
+        "assets/gallery/sea-creature/04.webp",
+        "assets/gallery/sea-creature/05.webp",
+        "assets/gallery/sea-creature/06.webp",
+        "assets/gallery/sea-creature/07.webp",
+        "assets/gallery/sea-creature/08.webp",
+        "assets/gallery/sea-creature/09.webp",
+        "assets/gallery/sea-creature/10.webp",
+        "assets/gallery/sea-creature/11.webp",
+        "assets/gallery/sea-creature/12.webp",
+        "assets/gallery/sea-creature/13.webp",
+        "assets/gallery/sea-creature/14.webp",
+        "assets/gallery/sea-creature/15.webp"
+      ]
+    },
+    {
+      "id": "lamp",
+      "label": "Lamp",
+      "images": [
+        "assets/gallery/lamp/01.webp",
+        "assets/gallery/lamp/02.webp",
+        "assets/gallery/lamp/03.webp",
+        "assets/gallery/lamp/04.webp",
+        "assets/gallery/lamp/05.webp",
+        "assets/gallery/lamp/06.webp",
+        "assets/gallery/lamp/07.webp",
+        "assets/gallery/lamp/08.webp",
+        "assets/gallery/lamp/09.webp",
+        "assets/gallery/lamp/10.webp",
+        "assets/gallery/lamp/11.webp"
+      ]
+    },
+    {
+      "id": "hat",
+      "label": "Hat",
+      "images": [
+        "assets/gallery/hat/01.webp",
+        "assets/gallery/hat/02.webp",
+        "assets/gallery/hat/03.webp",
+        "assets/gallery/hat/04.webp",
+        "assets/gallery/hat/05.webp",
+        "assets/gallery/hat/06.webp",
+        "assets/gallery/hat/07.webp",
+        "assets/gallery/hat/08.webp",
+        "assets/gallery/hat/09.webp",
+        "assets/gallery/hat/10.webp",
+        "assets/gallery/hat/11.webp",
+        "assets/gallery/hat/12.webp"
+      ]
+    },
+    {
+      "id": "musical-instrument",
+      "label": "Musical instrument",
+      "images": [
+        "assets/gallery/musical-instrument/01.webp",
+        "assets/gallery/musical-instrument/02.webp",
+        "assets/gallery/musical-instrument/03.webp",
+        "assets/gallery/musical-instrument/04.webp",
+        "assets/gallery/musical-instrument/05.webp",
+        "assets/gallery/musical-instrument/06.webp",
+        "assets/gallery/musical-instrument/07.webp",
+        "assets/gallery/musical-instrument/08.webp",
+        "assets/gallery/musical-instrument/09.webp",
+        "assets/gallery/musical-instrument/10.webp",
+        "assets/gallery/musical-instrument/11.webp",
+        "assets/gallery/musical-instrument/12.webp",
+        "assets/gallery/musical-instrument/13.webp",
+        "assets/gallery/musical-instrument/14.webp"
+      ]
+    },
+    {
+      "id": "hairstyle",
+      "label": "Hairstyle",
+      "images": [
+        "assets/gallery/hairstyle/01.webp",
+        "assets/gallery/hairstyle/02.webp",
+        "assets/gallery/hairstyle/03.webp",
+        "assets/gallery/hairstyle/04.webp",
+        "assets/gallery/hairstyle/05.webp",
+        "assets/gallery/hairstyle/06.webp",
+        "assets/gallery/hairstyle/07.webp",
+        "assets/gallery/hairstyle/08.webp",
+        "assets/gallery/hairstyle/09.webp",
+        "assets/gallery/hairstyle/10.webp",
+        "assets/gallery/hairstyle/11.webp",
+        "assets/gallery/hairstyle/12.webp",
+        "assets/gallery/hairstyle/13.webp",
+        "assets/gallery/hairstyle/14.webp"
+      ]
+    }
+  ]
+}
