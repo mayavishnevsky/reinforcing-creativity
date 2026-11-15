@@ -249,7 +249,6 @@ def sync_gallery_markup(
                 '              <header class="concept-gallery__header">',
                 "                <div>",
                 f"                  <h3>{label}</h3>",
-                f"                  <p>{len(images)} selected generations</p>",
                 "                </div>",
                 f'                <div class="concept-gallery__controls" aria-label="{label} gallery controls">',
                 f'                  <button class="gallery-button" type="button" data-gallery-previous aria-controls="gallery-{category_id}" aria-label="Show previous {label.lower()} examples">',
