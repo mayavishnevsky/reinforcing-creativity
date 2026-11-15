@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 from pathlib import Path
 import shutil
@@ -159,7 +160,7 @@ def build_sliders(selection_manifests: list[Path], output_root: Path) -> None:
     )
 
 
-def build_gallery(selection_manifest: Path, output_root: Path) -> None:
+def build_gallery(selection_manifest: Path, output_root: Path) -> list[dict[str, object]]:
     manifest = json.loads(selection_manifest.read_text(encoding="utf-8"))
     if manifest.get("version") != 1:
         raise ValueError(f"unexpected gallery manifest version: {selection_manifest}")
@@ -179,6 +180,7 @@ def build_gallery(selection_manifest: Path, output_root: Path) -> None:
         destination_dir = output_root / "assets/gallery" / category_id
         destination_dir.mkdir(parents=True, exist_ok=True)
         image_paths = []
+        expected_destinations: set[Path] = set()
         for position, record in enumerate(records, start=1):
             if int(record["gallery_position_one_based"]) != position:
                 raise ValueError(f"non-contiguous gallery order for {category_id}")
@@ -189,6 +191,7 @@ def build_gallery(selection_manifest: Path, output_root: Path) -> None:
                 raise ValueError(f"gallery source changed: {source}")
 
             destination = destination_dir / f"{position:02d}.webp"
+            expected_destinations.add(destination)
             with Image.open(source) as image:
                 if image.size != (512, 512):
                     raise ValueError(f"unexpected gallery dimensions: {source} {image.size}")
@@ -199,6 +202,10 @@ def build_gallery(selection_manifest: Path, output_root: Path) -> None:
                     method=6,
                 )
             image_paths.append(str(destination.relative_to(output_root)))
+
+        for existing in destination_dir.glob("*.webp"):
+            if existing not in expected_destinations:
+                existing.unlink()
 
         public_categories.append(
             {
@@ -218,6 +225,67 @@ def build_gallery(selection_manifest: Path, output_root: Path) -> None:
         json.dumps(public_manifest, indent=2) + "\n",
         encoding="utf-8",
     )
+    return public_categories
+
+
+def sync_gallery_markup(
+    categories: list[dict[str, object]],
+    index_path: Path,
+) -> None:
+    start_marker = "          <!-- gallery-items:start -->"
+    end_marker = "          <!-- gallery-items:end -->"
+    page = index_path.read_text(encoding="utf-8")
+    if page.count(start_marker) != 1 or page.count(end_marker) != 1:
+        raise ValueError("index.html must contain one pair of gallery item markers")
+
+    lines = [start_marker, '          <div class="concept-galleries">']
+    for category in categories:
+        category_id = html.escape(str(category["id"]), quote=True)
+        label = html.escape(str(category["label"]), quote=True)
+        images = [str(path) for path in category["images"]]
+        lines.extend(
+            [
+                f'            <article class="concept-gallery" data-gallery data-gallery-id="{category_id}">',
+                '              <header class="concept-gallery__header">',
+                "                <div>",
+                f"                  <h3>{label}</h3>",
+                f"                  <p>{len(images)} selected generations</p>",
+                "                </div>",
+                f'                <div class="concept-gallery__controls" aria-label="{label} gallery controls">',
+                f'                  <button class="gallery-button" type="button" data-gallery-previous aria-controls="gallery-{category_id}" aria-label="Show previous {label.lower()} examples">',
+                '                    <span aria-hidden="true">←</span>',
+                "                  </button>",
+                f'                  <button class="gallery-button" type="button" data-gallery-next aria-controls="gallery-{category_id}" aria-label="Show next {label.lower()} examples">',
+                '                    <span aria-hidden="true">→</span>',
+                "                  </button>",
+                "                </div>",
+                "              </header>",
+                f'              <div class="concept-gallery__viewport" id="gallery-{category_id}" tabindex="0" aria-label="Scrollable {label.lower()} examples">',
+                '                <ul class="concept-gallery__track">',
+            ]
+        )
+        for position, path in enumerate(images, start=1):
+            escaped_path = html.escape(path, quote=True)
+            lines.append(
+                f'                  <li><img src="{escaped_path}" width="512" height="512" alt="Creative {label.lower()} example {position}." loading="lazy" decoding="async"></li>'
+            )
+        lines.extend(
+            [
+                "                </ul>",
+                "              </div>",
+                "            </article>",
+                "",
+            ]
+        )
+    if lines[-1] == "":
+        lines.pop()
+    lines.extend(["          </div>", end_marker])
+    rendered = "\n".join(lines)
+
+    start = page.index(start_marker)
+    end = page.index(end_marker) + len(end_marker)
+    updated = page[:start] + rendered + page[end:]
+    index_path.write_text(updated, encoding="utf-8")
 
 
 def parse_args() -> argparse.Namespace:
@@ -249,7 +317,8 @@ def main() -> None:
     output_root = args.output_root.resolve()
     build_figures(args.paper_assets.resolve(), output_root)
     build_sliders([path.resolve() for path in args.slider_manifest], output_root)
-    build_gallery(args.gallery_manifest.resolve(), output_root)
+    public_categories = build_gallery(args.gallery_manifest.resolve(), output_root)
+    sync_gallery_markup(public_categories, output_root / "index.html")
     print(f"Built paper, gallery, and slider assets under {output_root / 'assets'}")
 
 

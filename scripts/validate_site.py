@@ -29,13 +29,13 @@ EXPECTED_TRACKS = {
     "hat": "Hat",
     "caterpillar": "Caterpillar",
 }
-EXPECTED_GALLERY = {
-    "sea-creature": ("Sea creature", 15),
-    "lamp": ("Lamp", 11),
-    "hat": ("Hat", 12),
-    "musical-instrument": ("Musical instrument", 14),
-    "hairstyle": ("Hairstyle", 14),
-}
+EXPECTED_GALLERY = (
+    ("sea-creature", "Sea creature", 14),
+    ("hat", "Hat", 12),
+    ("lamp", "Lamp", 11),
+    ("hairstyle", "Hairstyle", 12),
+    ("musical-instrument", "Musical instrument", 14),
+)
 
 
 class ReferenceParser(HTMLParser):
@@ -170,14 +170,17 @@ def validate_gallery() -> None:
     if manifest.get("version") != 1:
         raise ValueError(f"unexpected gallery manifest header: {manifest}")
     categories = manifest.get("categories", [])
-    observed = {
-        category["id"]: (category["label"], len(category.get("images", [])))
+    observed = tuple(
+        (category["id"], category["label"], len(category.get("images", [])))
         for category in categories
-    }
+    )
     if observed != EXPECTED_GALLERY:
         raise ValueError(f"gallery categories differ from the curated set: {observed}")
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html_category_order = re.findall(r'data-gallery-id="([^"]+)"', html)
+    if html_category_order != [category_id for category_id, _, _ in EXPECTED_GALLERY]:
+        raise ValueError(f"gallery HTML category order differs: {html_category_order}")
     seen_paths: set[str] = set()
     for category in categories:
         images = category["images"]
