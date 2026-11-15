@@ -420,11 +420,14 @@ h3 {
 
 .concept-gallery__viewport {
   overflow-x: auto;
-  padding-bottom: 10px;
   overscroll-behavior-inline: contain;
   scroll-snap-type: inline mandatory;
-  scrollbar-color: #80979a #dbe4e2;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.concept-gallery__viewport::-webkit-scrollbar {
+  display: none;
 }
 
 .concept-gallery__track {

@@ -113,6 +113,14 @@ def validate_public_copy() -> None:
     javascript = (ROOT / "assets/js/site.js").read_text(encoding="utf-8")
     if "applicationAnchor.replaceWith(application)" not in javascript:
         raise ValueError("the slider application is not moved to the bottom anchor")
+    stylesheet = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
+    hidden_scrollbar_rules = (
+        "scrollbar-width: none",
+        "-ms-overflow-style: none",
+        ".concept-gallery__viewport::-webkit-scrollbar",
+    )
+    if not all(rule in stylesheet for rule in hidden_scrollbar_rules):
+        raise ValueError("the gallery track-length scrollbar must remain hidden")
     if html.index("assets/figures/mnist-distribution.webp") > html.index("assets/figures/method.webp"):
         raise ValueError("the first MNIST figure must appear before the method figure")
 
