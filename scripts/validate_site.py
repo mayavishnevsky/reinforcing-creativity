@@ -30,10 +30,10 @@ EXPECTED_TRACKS = {
     "caterpillar": "Caterpillar",
 }
 EXPECTED_GALLERY = (
-    ("sea-creature", "Sea creature", 14),
+    ("sea-creature", "Sea creature", 15),
     ("hat", "Hat", 12),
     ("lamp", "Lamp", 11),
-    ("hairstyle", "Hairstyle", 12),
+    ("hairstyle", "Hairstyle", 14),
     ("musical-instrument", "Musical instrument", 14),
 )
 
