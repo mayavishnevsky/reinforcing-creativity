@@ -125,18 +125,27 @@ def validate_public_copy() -> None:
         raise ValueError("the first MNIST figure must appear before the method figure")
 
 
-def validate_indexing_protection() -> None:
+def validate_public_indexing() -> None:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    if '<meta name="robots" content="noindex, nofollow, noarchive">' not in html:
-        raise ValueError("page-level noindex protection is missing")
+    if '<meta name="robots" content="index, follow">' not in html:
+        raise ValueError("public indexing directive is missing")
+    canonical = (
+        '<link rel="canonical" '
+        'href="https://mayavishnevsky.github.io/reinforcing-creativity/">'
+    )
+    if canonical not in html:
+        raise ValueError("canonical GitHub Pages URL is missing")
 
     headers = (ROOT / "_headers").read_text(encoding="utf-8")
-    if "X-Robots-Tag: noindex, nofollow, noarchive" not in headers:
-        raise ValueError("Netlify X-Robots-Tag protection is missing")
-
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    if "User-agent: *\nDisallow: /" not in robots:
-        raise ValueError("crawler exclusion rule is missing")
+    public_files = {"index.html": html, "_headers": headers, "robots.txt": robots}
+    for filename, content in public_files.items():
+        if re.search(r"\b(?:noindex|nofollow|noarchive)\b", content, re.IGNORECASE):
+            raise ValueError(f"private indexing directive remains in {filename}")
+    if "User-agent: *\nAllow: /" not in robots:
+        raise ValueError("public crawler rule is missing")
+    if not (ROOT / ".nojekyll").is_file():
+        raise ValueError("GitHub Pages .nojekyll marker is missing")
 
 
 def validate_references() -> None:
@@ -259,14 +268,14 @@ def validate_size_budget() -> None:
 
 def main() -> None:
     validate_public_copy()
-    validate_indexing_protection()
+    validate_public_indexing()
     validate_references()
     validate_figures()
     validate_gallery()
     validate_sliders()
     validate_size_budget()
     print(
-        "Validated: copy, noindex protection, references, figures, "
+        "Validated: copy, public indexing, references, figures, "
         "5 concept galleries, 6×17 slider frames, and size budget"
     )
 
