@@ -219,6 +219,32 @@ h3 {
   content: "·";
 }
 
+.authors sup,
+.affiliations sup,
+.equal-contribution sup {
+  margin-left: 0.12em;
+  font-size: 0.66em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+
+.equal-contribution {
+  margin: 5px 0 24px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .venue {
   margin: 10px 0 24px;
   color: var(--muted);

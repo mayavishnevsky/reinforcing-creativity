@@ -63,8 +63,14 @@ def validate_public_copy() -> None:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     required = (
         "Self-Reinforcing Creativity in",
-        "Author One",
-        "Author Five",
+        "Maya Vishnevsky",
+        "Shelly Golan",
+        "Guy Ohayon",
+        "Daniel Cohen-Or",
+        "Or Patashnik",
+        "Tel Aviv University",
+        "Flatiron Institute",
+        "Equal contribution",
         "arXiv",
         "Code",
         "Coming soon",
@@ -100,10 +106,25 @@ def validate_public_copy() -> None:
         "Training data are green, standard generations blue, and creative generations orange.",
         "systematically",
         "Distance study",
+        "Author One",
+        "Author Two",
+        "Author Three",
+        "Author Four",
+        "Author Five",
     )
     for value in removed_copy:
         if value in html:
             raise ValueError(f"removed page copy is still present: {value}")
+    author_names = (
+        "Maya Vishnevsky",
+        "Shelly Golan",
+        "Guy Ohayon",
+        "Daniel Cohen-Or",
+        "Or Patashnik",
+    )
+    author_positions = tuple(html.index(name) for name in author_names)
+    if author_positions != tuple(sorted(author_positions)):
+        raise ValueError("authors do not match the paper order")
     if html.index('id="abstract"') > html.index('id="gallery"'):
         raise ValueError("abstract must appear before the opening gallery")
     if html.index('id="gallery"') > html.index('id="mnist"'):
